@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대림역 88월드타워 3D 조감도</title>
+<meta name="description" content="마우스와 터치로 둘러보는 대림역 88월드타워 3D 조감도">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#16202a;--sub:#5b6772;--glass:rgba(255,255,255,.86);--line:rgba(22,32,42,.12);--on:#16202a;--onink:#fff}
+body.night{--ink:#eef2f6;--sub:#a9b4bf;--glass:rgba(18,24,34,.82);--line:rgba(255,255,255,.16);--on:#ffd9a0;--onink:#1b2028}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfd8df;color:var(--ink);font:500 15px/1.4 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+/* 잎 가장자리의 반투명 픽셀로 페이지 배경이 비치지 않게 검정을 깐다 */
+canvas{background:#000;position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;white-space:nowrap}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.bar{position:fixed;background:var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .6s,color .6s}
+#views{left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:4px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#views button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+#mood{right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));padding:4px;display:flex}
+#mood button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+#hint{left:calc(18px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top));padding:10px 14px;color:var(--sub);font-size:13px;transition:opacity .5s;pointer-events:none}
+#hint.off{opacity:0}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#e9eef2;color:#16202a;transition:opacity .7s;z-index:2}
+#load.off{opacity:0;pointer-events:none}
+#load progress{width:min(260px,60vw);height:4px;appearance:none;border:0;background:#cdd6dd;border-radius:2px;overflow:hidden}
+#load progress::-webkit-progress-bar{background:#cdd6dd}#load progress::-webkit-progress-value{background:#16202a;transition:width .2s}#load progress::-moz-progress-bar{background:#16202a}
+#still{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#msg{left:50%;bottom:24px;transform:translateX(-50%);padding:12px 16px;width:max-content;max-width:calc(100vw - 32px)}
+[hidden]{display:none!important}
+@media (max-width:640px){#hint{top:auto;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);text-align:center}#views button{padding:0 13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="대림역 88월드타워 3D 모형. 끌어서 돌리고, 휠이나 두 손가락으로 확대합니다."></canvas>
+<div id="hint" class="bar"></div>
+<div id="mood" class="bar" role="group" aria-label="시간대"><button data-n="0" aria-pressed="true">낮</button><button data-n="1" aria-pressed="false">야경</button></div>
+<nav id="views" class="bar" aria-label="시점"></nav>
+<div id="load" role="status"><span>조감도를 불러오는 중</span><progress id="p" max="1" value="0"></progress></div>
+<img id="still" src="data:," alt="대림역 88월드타워 조감도" hidden>
+<div id="msg" class="bar" hidden></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
